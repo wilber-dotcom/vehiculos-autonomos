@@ -1,0 +1,1007 @@
+">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AutonomoLab — Vehículos Autónomos, Innovación y Futuro</title>
+  <meta name="description" content="AutonomoLab: noticias, tecnología y proyectos sobre vehículos autónomos. Recursos, empresas líderes, vídeos, galería y análisis." />
+  <meta name="author" content="AutonomoLab / Jonathan Rafael Carbajal Hernández" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====== Reset mínimo y variables ====== */
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --primary-1:#0b4ddb;
+      --primary-2:#1aa3ff;
+      --accent:#ff7e00;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.6);
+      --radius:12px;
+      --maxWidth:1200px;
+      --shadow: 0 6px 20px rgba(16,24,40,0.08);
+      --ease: cubic-bezier(.2,.9,.2,1);
+    }
+    *{ box-sizing: border-box; margin:0; padding:0; }
+    html{ scroll-behavior: smooth; font-size:16px; -webkit-font-smoothing:antialiased; }
+    body{
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg),#eef3fb 60%);
+      color:#111827;
+      line-height:1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a{ color: inherit; text-decoration: none; }
+    img{ display:block; max-width:100%; height:auto; }
+
+    /* ====== Layout container ====== */
+    .container{
+      width: 92%;
+      max-width: var(--maxWidth);
+      margin: 0 auto;
+      padding: 0 8px;
+    }
+
+    /* ====== Top nav (sticky) ====== */
+    header.site-header{
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+      background: linear-gradient(90deg,var(--primary-1),var(--primary-2));
+      color: white;
+      box-shadow: 0 6px 20px rgba(11,77,187,0.12);
+      backdrop-filter: blur(6px);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding: 14px 0;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand .logo {
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background:linear-gradient(135deg,#fff1e6, rgba(255,255,255,0.12));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      color:var(--primary-1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      font-family: "Inter", sans-serif;
+    }
+    .brand .title{
+      font-weight:700;
+      letter-spacing: -0.02em;
+    }
+    nav.main-nav ul{
+      list-style:none;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    nav.main-nav a{
+      color: white;
+      padding:8px 12px;
+      border-radius:8px;
+      font-weight:600;
+      display:inline-block;
+      transition: transform .15s var(--ease), background .15s var(--ease), opacity .15s;
+      opacity:0.98;
+    }
+    nav.main-nav a:hover, nav.main-nav a:focus{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* CTA buttons in nav */
+    .nav-cta{
+      background: white;
+      color: var(--primary-1);
+      padding: 8px 14px;
+      font-weight:700;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(11,77,187,0.12);
+    }
+
+    /* hamburger for small screens */
+    .hamburger{
+      display:none;
+      width:44px;
+      height:44px;
+      align-items:center;
+      justify-content:center;
+      background: rgba(255,255,255,0.06);
+      border-radius:10px;
+      cursor:pointer;
+      user-select:none;
+    }
+
+    /* ====== Hero ====== */
+    .hero{
+      min-height:62vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      margin-top:8px;
+      padding: 56px 0;
+      overflow: hidden;
+    }
+    .hero .back-graphic{
+      position:absolute;
+      inset: -10% -10% auto -10%;
+      height:80%;
+      background: radial-gradient(600px 200px at 10% 10%, rgba(26,163,255,0.12), transparent 10%),
+                  radial-gradient(500px 200px at 90% 60%, rgba(11,77,187,0.10), transparent 15%);
+      filter: blur(18px);
+      transform: translateZ(0);
+      z-index:0;
+    }
+    .hero .hero-grid{
+      position:relative;
+      z-index:5;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      width:100%;
+    }
+    .hero .intro {
+      padding: 28px 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04));
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+    .hero h1{
+      font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+      color: white;
+      line-height:1.05;
+      margin-bottom:12px;
+      text-shadow: 0 8px 30px rgba(0,0,0,0.28);
+    }
+    .hero p.lead{
+      color: #e7f1ff;
+      margin-bottom: 18px;
+    }
+
+    .hero .cta-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      cursor:pointer;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight:700;
+      transition: transform .14s var(--ease), box-shadow .14s var(--ease);
+      user-select:none;
+      -webkit-user-select:none;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn-primary{
+      background: linear-gradient(90deg,var(--accent),#ff9d43);
+      color:white;
+      box-shadow: 0 8px 40px rgba(255,126,0,0.12);
+    }
+    .btn-ghost{
+      background: rgba(255,255,255,0.08);
+      color:white;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* Hero right card: quick stats / logos */
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025));
+      border-radius: 14px;
+      padding: 18px;
+      color: white;
+      box-shadow: 0 6px 20px rgba(2,6,23,0.28);
+    }
+    .logos-row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .small-stat{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-top:12px;
+      color:#dbeeff;
+    }
+
+    /* ====== Sections ====== */
+    section.site-section{
+      padding: 48px 0;
+    }
+    section.site-section .section-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:22px;
+    }
+    section h2{
+      color:var(--primary-1);
+      font-size:1.5rem;
+    }
+    .lead-muted{
+      color:var(--muted);
+      font-size:0.98rem;
+    }
+
+    /* Two column grid */
+    .split-grid{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:start;
+    }
+
+    /* Cards & grid lists */
+    .cards-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap:18px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card:hover{ transform: translateY(-6px); }
+    .card .card-body{ padding:16px; }
+    .card .media{
+      height:160px;
+      background:#f3f6fb;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .card .media img{ width:100%; height:100%; object-fit:cover; }
+
+    /* Companies list special */
+    .company-logo{
+      width:62px;
+      height:40px;
+      object-fit:contain;
+      background: #fff;
+      border-radius:8px;
+      padding:6px;
+      box-shadow: 0 6px 20px rgba(11,77,187,0.06);
+    }
+    .company-item{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:12px;
+      border-radius:10px;
+      transition: background .12s, transform .12s;
+    }
+    .company-item:hover{
+      background: linear-gradient(90deg, rgba(10,61,143,0.03), rgba(26,163,255,0.02));
+      transform: translateY(-3px);
+    }
+
+    /* News list */
+    .news-list { display:flex; flex-direction:column; gap:12px; }
+    .news-item{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:12px;
+      border-radius:10px;
+      background: linear-gradient(180deg,#fff,#fbfdff);
+      box-shadow: 0 6px 18px rgba(12,20,30,0.04);
+    }
+    .news-item img{ width:120px; height:80px; object-fit:cover; border-radius:8px; }
+
+    /* Video gallery */
+    .videos-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap:18px;
+    }
+    .video-box{ border-radius:10px; overflow:hidden; box-shadow: var(--shadow); background:#fff; }
+
+    /* Gallery tactile: modal & swipe */
+    .gallery-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+      gap:10px;
+    }
+    .gallery-grid img{ width:100%; height:110px; object-fit:cover; border-radius:8px; cursor:pointer; transition: transform .18s var(--ease); }
+    .gallery-grid img:active{ transform: scale(.98); }
+
+    /* modal */
+    .modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      background: rgba(2,6,23,0.6);
+      align-items:center;
+      justify-content:center;
+      z-index:1500;
+      padding:18px;
+    }
+    .modal.show{ display:flex; }
+    .modal .modal-body{
+      width: min(1100px, 96%);
+      background: #0b1320;
+      border-radius: 12px;
+      padding: 18px;
+      color:white;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:center;
+    }
+    .modal img{ width:100%; height:auto; border-radius:8px; }
+
+    /* FAQ accordion */
+    .faq .qa{
+      border-radius:10px;
+      padding:14px;
+      background: linear-gradient(180deg,#fff,#fbfdff);
+      margin-bottom:8px;
+      box-shadow: 0 6px 18px rgba(12,20,30,0.04);
+    }
+    .qa h4{ font-size:1rem; margin-bottom:8px; color: var(--primary-1); }
+    .qa p{ color: #333; display:none; }
+    .qa.open p{ display:block; margin-top:10px; color:var(--muted); }
+
+    /* Contact form */
+    .contact-card{
+      background: linear-gradient(180deg,#fff,#f7fbff);
+      padding:18px;
+      border-radius:12px;
+      box-shadow: var(--shadow);
+    }
+    input, textarea, select{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid #e6eef8;
+      margin-bottom:12px;
+      font-size:0.95rem;
+    }
+    .form-row{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    .form-row .full{ grid-column: 1 / -1; }
+
+    /* footer */
+    footer.site-footer{
+      margin-top:28px;
+      background: linear-gradient(180deg,#07143a,#063b8a);
+      color: #dbeeff;
+      padding:36px 0 64px;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap:18px;
+    }
+    .legal{
+      margin-top:18px;
+      color: rgba(219,238,255,0.7);
+      font-size:0.9rem;
+    }
+
+    /* small screens */
+    @media (max-width: 980px) {
+      .hero .hero-grid, .split-grid{ grid-template-columns: 1fr; }
+      nav.main-nav ul{ display:none; position:absolute; right:12px; top:64px; background: linear-gradient(180deg,var(--primary-1),var(--primary-2)); padding:12px; border-radius:12px; box-shadow: var(--shadow); flex-direction:column; }
+      nav.main-nav ul.show{ display:flex; }
+      .hamburger{ display:flex; }
+      .hero{ padding:40px 0; }
+    }
+
+    @media (max-width:480px){
+      .brand .title{ display:none; }
+      .hero .intro{ padding:18px; }
+    }
+
+    /* small helpers */
+    .muted{ color:var(--muted); }
+    .mb-8{ margin-bottom: 8px; }
+    .mb-16{ margin-bottom:16px; }
+    .gap-12{ gap:12px; }
+    .chip{ padding: 6px 10px; border-radius:999px; background:#e7f3ff; color:var(--primary-1); font-weight:600; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+  <header class="site-header" role="banner">
+    <div class="container nav-inner" role="navigation" aria-label="Main navigation">
+      <div class="brand" aria-hidden="false">
+        <div class="logo" aria-hidden="true">AL</div>
+        <div>
+          <div class="title">AutonomoLab</div>
+          <div class="muted" style="font-size:0.82rem;">Vehículos Autónomos · Noticias · Proyectos</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary">
+        <ul id="navList">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#tecnologia">Tecnología</a></li>
+          <li><a href="#empresas">Empresas</a></li>
+          <li><a href="#noticias">Noticias</a></li>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="btn btn-ghost" href="https://waymo.com" target="_blank" rel="noopener noreferrer" title="Visitar Waymo">Waymo</a>
+        <div class="hamburger" id="hamburger" aria-label="Abrir menú" role="button" tabindex="0">☰</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="inicio" class="hero">
+      <div class="back-graphic" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="intro" role="region" aria-labelledby="hero-title">
+          <h1 id="hero-title">Vehículos Autónomos — La nueva era de la movilidad</h1>
+          <p class="lead mb-16">Analizamos tecnología, empresas, impactos sociales y tendencias. Información verificada, enlaces a recursos reales y contenido pensado para aprender y compartir.</p>
+
+          <div class="cta-row">
+            <button class="btn btn-primary" id="learnMore">Explorar Tecnología</button>
+            <a class="btn btn-ghost" href="#noticias">Últimas Noticias</a>
+            <a class="btn" href="https://www.tesla.com" target="_blank" rel="noopener noreferrer" style="background:#fff;color:var(--primary-1);border-radius:10px;">Tesla (sitio oficial)</a>
+          </div>
+
+          <div style="margin-top:18px;" class="small-stat">
+            <div class="chip">Lectura recomendada</div>
+            <div class="muted" style="margin-left:8px;">Artículos de MIT & BBC para contexto y análisis</div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Resúmenes rápidos">
+          <div style="display:flex; gap:12px; align-items:center; justify-content:space-between;">
+            <div>
+              <div style="font-size:0.8rem; color: #dbeeff;">Flotas en pruebas</div>
+              <div style="font-size:1.4rem; font-weight:800;">> 10+</div>
+            </div>
+            <div>
+              <div style="font-size:0.8rem; color: #dbeeff;">Proyectos comerciales</div>
+              <div style="font-size:1.4rem; font-weight:800;">5+</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="font-size:0.9rem; color:#dbeeff; margin-bottom:8px;">Empresas destacadas</div>
+            <div class="logos-row">
+              <!-- logos (remote images) -->
+              <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Waymo_logo.svg" alt="Waymo" class="company-logo" loading="lazy">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Tesla_T_symbol.svg" alt="Tesla" class="company-logo" loading="lazy">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/NVIDIA_logo.svg" alt="NVIDIA" class="company-logo" loading="lazy">
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- TECNOLOGÍA -->
+    <section id="tecnologia" class="site-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Tecnología y funcionamiento</h2>
+          <div class="lead-muted">Sensores, percepción, planificación y seguridad.</div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <p class="mb-16">Los vehículos autónomos integran múltiples sistemas: LIDAR, cámaras, radar, mapas de alta definición (HD maps), algoritmos de percepción (visión por computadora), localización (SLAM / GNSS mejorado), planificación de rutas y control de actuadores. Además, requieren conectividad (V2X) y sistemas robustos de ciberseguridad.</p>
+
+            <div class="cards-grid mb-16">
+              <div class="card">
+                <div class="media"><img src="https://images.unsplash.com/photo-1549921296-3aa5d9a5f3c6?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=6e2e50b29f9d1f0b6f1e5d9a78344ba2" alt="Sensor Lidar" loading="lazy"></div>
+                <div class="card-body">
+                  <h3 style="margin-bottom:8px;">Percepción (Lidar / Radar / Cámaras)</h3>
+                  <p class="muted">Combinan múltiples sensores para crear un mapa 3D del entorno y detectar peatones, vehículos y obstáculos en tiempo real.</p>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="media"><img src="https://images.unsplash.com/photo-1549924231-f129b911e442?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=8f2b7d5f4d6d3b6b117b2f6e8b7e9f6c" alt="Algoritmos IA" loading="lazy"></div>
+                <div class="card-body">
+                  <h3 style="margin-bottom:8px;">IA y planificación</h3>
+                  <p class="muted">Modelos de aprendizaje y control determinan trayectorias seguras y optimizadas en fracciones de segundo.</p>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="media"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a1fc4f7f4cae7b0f0d6e2b23c84d0e1" alt="Mapas HD" loading="lazy"></div>
+                <div class="card-body">
+                  <h3 style="margin-bottom:8px;">Mapas HD y localización</h3>
+                  <p class="muted">Mapas de alta resolución con precisión centimétrica que ayudan a la localización y la navegación.</p>
+                </div>
+              </div>
+            </div>
+
+            <h3 style="margin-top:8px;">Lecturas recomendadas</h3>
+            <ul style="margin-top:8px; margin-left:18px; color:var(--muted);">
+              <li>Article: <a href="https://www.technologyreview.com/" target="_blank" rel="noopener noreferrer">MIT Technology Review</a></li>
+              <li>Report: <a href="https://www.nvidia.com/en-us/self-driving-cars/" target="_blank" rel="noopener noreferrer">NVIDIA — Self-Driving</a></li>
+              <li>News: <a href="https://www.bbc.com/news/technology" target="_blank" rel="noopener noreferrer">BBC Technology</a></li>
+            </ul>
+          </div>
+
+          <aside>
+            <div class="card">
+              <div class="card-body">
+                <h3 class="mb-8">Niveles SAE</h3>
+                <p class="muted mb-12">La clasificación SAE (0–5) define el grado de automatización: desde asistencia simple hasta autonomía completa.</p>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div class="chip">Nivel 0 - Sin automatización</div>
+                  <div class="chip">Nivel 2 - Asistencia avanzada</div>
+                  <div class="chip">Nivel 4 - Alta automatización (zonas limitadas)</div>
+                  <div class="chip">Nivel 5 - Autonomía completa</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="height:16px"></div>
+
+            <div class="card">
+              <div class="card-body">
+                <h3 class="mb-8">Seguridad & Ética</h3>
+                <p class="muted">Los dilemas éticos, la transparencia de los algoritmos y la ciberseguridad son requisitos indispensables antes de desplegar flotas comerciales a gran escala.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMPRESAS -->
+    <section id="empresas" class="site-section" aria-label="Empresas líderes">
+      <div class="container">
+        <div class="section-head">
+          <h2>Empresas & Proyectos Pioneros</h2>
+          <div class="lead-muted">Más información en los sitios oficiales.</div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card company-item">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Waymo_logo.svg" alt="Waymo logo" class="company-logo" loading="lazy">
+            <div style="flex:1">
+              <h3 style="margin-bottom:6px;">Waymo</h3>
+              <p class="muted mb-8">Proyecto de Google / Alphabet centrado en taxis autónomos y tecnología de conducción autónoma.</p>
+              <a class="btn btn-ghost" href="https://waymo.com" target="_blank" rel="noopener noreferrer">Visitar Waymo</a>
+            </div>
+          </article>
+
+          <article class="card company-item">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Tesla_T_symbol.svg" alt="Tesla logo" class="company-logo" loading="lazy">
+            <div style="flex:1">
+              <h3 style="margin-bottom:6px;">Tesla</h3>
+              <p class="muted mb-8">El Autopilot y Full Self-Driving (FSD) de Tesla son sistemas avanzados de asistencia; su despliegue y limitaciones generan debate.</p>
+              <a class="btn btn-ghost" href="https://www.tesla.com" target="_blank" rel="noopener noreferrer">Visitar Tesla</a>
+            </div>
+          </article>
+
+          <article class="card company-item">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/NVIDIA_logo.svg" alt="NVIDIA logo" class="company-logo" loading="lazy">
+            <div style="flex:1">
+              <h3 style="margin-bottom:6px;">NVIDIA</h3>
+              <p class="muted mb-8">Plataformas de hardware y software para conducción autónoma, simulación y entrenamiento de IA.</p>
+              <a class="btn btn-ghost" href="https://www.nvidia.com/en-us/self-driving-cars/" target="_blank" rel="noopener noreferrer">NVIDIA Self-Driving</a>
+            </div>
+          </article>
+
+          <article class="card company-item">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/BMW_logo.svg" alt="BMW logo" class="company-logo" loading="lazy">
+            <div style="flex:1">
+              <h3 style="margin-bottom:6px;">BMW / Proyectos</h3>
+              <p class="muted mb-8">Grandes fabricantes desarrollan plataformas modulares para electrificación y funciones autónomas.</p>
+              <a class="btn btn-ghost" href="https://www.bmw.com" target="_blank" rel="noopener noreferrer">BMW</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTICIAS -->
+    <section id="noticias" class="site-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Noticias recientes</h2>
+          <div class="lead-muted">Enlaces directos a artículos en medios reconocidos.</div>
+        </div>
+
+        <div class="news-list">
+          <div class="news-item">
+            <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7b5f100d5e6a8f6d2b8c3b489a6b3f45" alt="Noticia 1" loading="lazy">
+            <div>
+              <h3 style="margin-bottom:6px;"><a href="https://www.bbc.com/news/technology" target="_blank" rel="noopener noreferrer">BBC Technology — Cobertura sobre conducción autónoma</a></h3>
+              <p class="muted">Coberturas y análisis sobre los avances y regulación de la conducción autónoma en el mundo.</p>
+            </div>
+          </div>
+
+          <div class="news-item">
+            <img src="https://images.unsplash.com/photo-1548082572-5a2bd0b8f5d2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3c7a2b4e2b2aa6b6001e8f0c5b4c3a44" alt="Noticia 2" loading="lazy">
+            <div>
+              <h3 style="margin-bottom:6px;"><a href="https://www.technologyreview.com" target="_blank" rel="noopener noreferrer">MIT Technology Review — Innovación y ética en IA</a></h3>
+              <p class="muted">Artículos técnicos y de divulgación sobre seguridad y ética en sistemas autónomos.</p>
+            </div>
+          </div>
+
+          <div class="news-item">
+            <img src="https://images.unsplash.com/photo-1526403224739-4f8a96f6a48b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5b2e0985d3f0b6b6d7e9b1f1e3c6c6f2" alt="Noticia 3" loading="lazy">
+            <div>
+              <h3 style="margin-bottom:6px;"><a href="https://www.nytimes.com/section/technology" target="_blank" rel="noopener noreferrer">The New York Times — Tecnología</a></h3>
+              <p class="muted">Reportes sobre ensayos de flotas, regulaciones y casos de estudio.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section id="videos" class="site-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Vídeos explicativos</h2>
+          <div class="lead-muted">Material didáctico y demos técnicas.</div>
+        </div>
+
+        <div class="videos-grid">
+          <div class="video-box">
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+              <iframe src="https://www.youtube.com/embed/OgBpNg528T8" title="Autonomous Vehicle Design" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div style="padding:12px;">
+              <strong>Introducción a diseños de vehículos autónomos</strong>
+              <div class="muted">Canal: Ejemplo técnico</div>
+            </div>
+          </div>
+
+          <div class="video-box">
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+              <iframe src="https://www.youtube.com/embed/6_0wX6A2vQc" title="Waymo demo" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div style="padding:12px;">
+              <strong>Waymo — Demo de operación en ciudad</strong>
+              <div class="muted">Fuente: Waymo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA TÁCTIL -->
+    <section id="galeria" class="site-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Galería interactiva</h2>
+          <div class="lead-muted">Toca o haz click en una imagen para verla ampliada (swipe en móvil).</div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid" role="list">
+          <!-- sample images (Unsplash) -->
+          <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2f8e8d2a8b7fa4b6b7dbf2e1a7d5f6a8" alt="interior autónomo" data-full="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1600&auto=format&fit=crop" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1516570168273-296a88f3b4c4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0c1b1d80a7c4f8b4f5e3a1b3c7f8e9d2" alt="lidar" data-full="https://images.unsplash.com/photo-1516570168273-296a88f3b4c4?q=80&w=1600&auto=format&fit=crop" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1502872337567-3c6c9f0b2f39?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=f3c1a2d6d9b7c4a1d6e8a7b0c6d9f0a1" alt="prototipo urbano" data-full="https://images.unsplash.com/photo-1502872337567-3c6c9f0b2f39?q=80&w=1600&auto=format&fit=crop" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8e1b2a5a4d6c7b6a9f2e1b3c4d7a8f90" alt="vista nocturna lidar" data-full="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1600&auto=format&fit=crop" loading="lazy">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- OPINIONES / SIMULADO -->
+    <section id="opiniones" class="site-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Opiniones & Comentarios</h2>
+          <div class="lead-muted">Espacio demo para comentarios y debates (simulado).</div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card" style="padding:14px;">
+            <div style="display:flex; gap:12px; align-items:flex-start;">
+              <div style="width:46px;height:46px;border-radius:10px;background:#eef6ff;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary-1)">JR</div>
+              <div style="flex:1;">
+                <strong>Jonathan R.</strong>
+                <div class="muted" style="font-size:0.9rem;">Hace 2 días</div>
+                <p style="margin-top:8px;" class="muted">La regulación será clave. Me interesa cómo se resolverán las responsabilidades legales en choques con sistemas autónomos.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px;">
+            <div style="display:flex; gap:12px; align-items:flex-start;">
+              <div style="width:46px;height:46px;border-radius:10px;background:#fff7ee;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)">AM</div>
+              <div style="flex:1;">
+                <strong>Ana M.</strong>
+                <div class="muted" style="font-size:0.9rem;">Hace 4 días</div>
+                <p style="margin-top:8px;" class="muted">Excelente contenido — los vídeos ayudan mucho a entender las pruebas en ciudad.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="site-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Preguntas Frecuentes</h2>
+          <div class="lead-muted">Respuestas concisas y con enlaces externos para profundizar.</div>
+        </div>
+
+        <div class="faq">
+          <div class="qa" tabindex="0">
+            <h4>¿Cuándo será seguro usar vehículos autónomos en todas las carreteras?</h4>
+            <p>Depende de la normativa en cada país, la infraestructura y la madurez de la tecnología. Para análisis técnicos y timeline aproximado, consulta artículos en <a href="https://www.technologyreview.com" target="_blank" rel="noopener noreferrer">MIT Technology Review</a>.</p>
+          </div>
+
+          <div class="qa" tabindex="0">
+            <h4>¿Quién asume la responsabilidad en choques con vehículos autónomos?</h4>
+            <p>La respuesta varía por jurisdicción: fabricantes, operadores o incluso propietarios pueden ser responsables; consulta fuentes legales y noticias en <a href="https://www.bbc.com/news/technology" target="_blank" rel="noopener noreferrer">BBC Tech</a> para casos reales.</p>
+          </div>
+
+          <div class="qa" tabindex="0">
+            <h4>¿Se perderán empleos?</h4>
+            <p>Algunos roles (conductores) pueden transformarse; surgen oportunidades en desarrollo, mantenimiento y operaciones de flotas. Fuentes económicas y laborales ofrecen predicciones variadas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="site-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contacto</h2>
+          <div class="lead-muted">¿Quieres colaborar o recibir recursos? Escríbenos.</div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="contact-card">
+              <form id="contactForm">
+                <div class="form-row">
+                  <input type="text" id="name" name="name" placeholder="Nombre" required>
+                  <input type="email" id="email" name="email" placeholder="Correo electrónico" required>
+                </div>
+                <div class="form-row">
+                  <select name="topic" id="topic" aria-label="Tema">
+                    <option value="colaboracion">Colaboración</option>
+                    <option value="consulta">Consulta técnica</option>
+                    <option value="prensa">Prensa</option>
+                    <option value="otro">Otro</option>
+                  </select>
+                </div>
+                <textarea id="message" name="message" rows="6" placeholder="Tu mensaje..." required></textarea>
+                <div style="display:flex; gap:10px; align-items:center;">
+                  <button class="btn btn-primary" type="submit">Enviar Mensaje</button>
+                  <button class="btn btn-ghost" type="button" id="demoSave">Guardar borrador</button>
+                </div>
+                <div id="formStatus" style="margin-top:10px; color:green; display:none;">Mensaje enviado (simulación)</div>
+              </form>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card" style="padding:14px;">
+              <h3>Recursos externos</h3>
+              <ul style="margin-left:18px; margin-top:8px; color:var(--muted);">
+                <li><a href="https://waymo.com" target="_blank" rel="noopener noreferrer">Waymo — sitio oficial</a></li>
+                <li><a href="https://www.tesla.com" target="_blank" rel="noopener noreferrer">Tesla — Autopilot / FSD</a></li>
+                <li><a href="https://www.technologyreview.com" target="_blank" rel="noopener noreferrer">MIT Technology Review</a></li>
+                <li><a href="https://www.bbc.com/news/technology" target="_blank" rel="noopener noreferrer">BBC Technology</a></li>
+                <li><a href="https://www.nvidia.com/en-us/self-driving-cars/" target="_blank" rel="noopener noreferrer">NVIDIA — Self-Driving</a></li>
+              </ul>
+            </div>
+
+            <div style="height:16px"></div>
+
+            <div class="card" style="padding:14px;">
+              <h3>Dirección</h3>
+              <p class="muted">Proyecto educativo — Complejo Educativo Marcos Gómez Núñez. Autor: Jonathan Rafael Carbajal Hernández</p>
+              <div style="margin-top:8px;">
+                <a class="btn btn-ghost" href="#galeria">Ver Galería</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h3>AutonomoLab</h3>
+            <p class="muted">Difundiendo conocimiento sobre vehículos autónomos y movilidad futura.</p>
+          </div>
+          <div>
+            <h3>Enlaces</h3>
+            <ul style="color:var(--muted); margin-left:18px;">
+              <li><a href="#tecnologia">Tecnología</a></li>
+              <li><a href="#empresas">Empresas</a></li>
+              <li><a href="#noticias">Noticias</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Síguenos</h3>
+            <p><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="muted">LinkedIn</a></p>
+            <p><a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="muted">YouTube</a></p>
+          </div>
+        </div>
+
+        <div class="legal">
+          &copy; 2025 AutonomoLab · Proyecto educativo · Todos los derechos reservados.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL PARA GALERÍA (SWIPE + TOUCH) -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <div class="modal-body">
+      <button id="modalClose" aria-label="Cerrar" style="position:absolute;right:18px;top:18px;background:transparent;border:none;color:#fff;font-size:20px;cursor:pointer;">✕</button>
+      <img id="modalImg" src="" alt="Vista ampliada">
+    </div>
+  </div>
+
+  <script>
+    /* ====== Interacciones: menú responsive ====== */
+    const hamburger = document.getElementById('hamburger');
+    const navList = document.getElementById('navList');
+    hamburger.addEventListener('click', () => {
+      navList.classList.toggle('show');
+    });
+    hamburger.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') navList.classList.toggle('show');
+    });
+
+    /* ====== CTA smooth scroll ====== */
+    document.getElementById('learnMore').addEventListener('click', () => {
+      document.getElementById('tecnologia').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    /* ====== FAQ accordion (accesible) ====== */
+    document.querySelectorAll('.qa').forEach((qa) => {
+      qa.addEventListener('click', () => qa.classList.toggle('open'));
+      qa.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') qa.classList.toggle('open'); });
+    });
+
+    /* ====== Contact form (simulado) ====== */
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Simulación: mostramos mensaje y limpiamos el formulario
+      formStatus.style.display = 'block';
+      setTimeout(() => formStatus.style.display = 'none', 3000);
+      contactForm.reset();
+    });
+    document.getElementById('demoSave').addEventListener('click', () => {
+      alert('Borrador guardado (simulación en local)');
+    });
+
+    /* ====== GALERÍA: modal + touch swipe básico ====== */
+    const galleryGrid = document.getElementById('galleryGrid');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalClose = document.getElementById('modalClose');
+
+    let galleryImages = Array.from(galleryGrid.querySelectorAll('img'));
+    let currentIndex = 0;
+
+    galleryImages.forEach((img, idx) => {
+      img.addEventListener('click', () => {
+        openModal(idx);
+      });
+      // Allow touchstart to quickly open for mobile
+      img.addEventListener('touchstart', () => openModal(idx));
+    });
+
+    function openModal(index){
+      currentIndex = index;
+      const full = galleryImages[index].getAttribute('data-full') || galleryImages[index].src;
+      modalImg.src = full;
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+      modalImg.src = '';
+    }
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') closeModal();
+      if(e.key === 'ArrowRight') nextImage();
+      if(e.key === 'ArrowLeft') prevImage();
+    });
+
+    function nextImage(){
+      if(galleryImages.length === 0) return;
+      currentIndex = (currentIndex + 1) % galleryImages.length;
+      modalImg.src = galleryImages[currentIndex].getAttribute('data-full') || galleryImages[currentIndex].src;
+    }
+    function prevImage(){
+      if(galleryImages.length === 0) return;
+      currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+      modalImg.src = galleryImages[currentIndex].getAttribute('data-full') || galleryImages[currentIndex].src;
+    }
+
+    // Swipe support (simple)
+    let startX = 0;
+    modalImg.addEventListener('touchstart', (e) => startX = e.touches[0].clientX);
+    modalImg.addEventListener('touchend', (e) => {
+      const endX = e.changedTouches[0].clientX;
+      const dx = endX - startX;
+      if(Math.abs(dx) > 40){
+        if(dx < 0) nextImage(); else prevImage();
+      }
+    });
+
+    /* ====== Touch ripple on buttons (visual) ====== */
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const circle = document.createElement('span');
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        circle.style.width = circle.style.height = size + 'px';
+        circle.style.position = 'absolute';
+        circle.style.borderRadius = '50%';
+        circle.style.left = (e.clientX - rect.left - size/2) + 'px';
+        circle.style.top  = (e.clientY - rect.top - size/2) + 'px';
+        circle.style.background = 'rgba(255,255,255,0.18)';
+        circle.style.transform = 'scale(0)';
+        circle.style.transition = 'transform .5s ease, opacity .5s ease';
+        circle.style.pointerEvents = 'none';
+        btn.style.position = 'relative';
+        btn.appendChild(circle);
+        requestAnimationFrame(()=> circle.style.transform = 'scale(1)');
+        setTimeout(()=> { circle.style.opacity = '0'; setTimeout(()=> circle.remove(), 500); }, 400);
+      });
+    });
+
+    /* ====== Small enhancement: external links open in new tab (safety) ====== */
+    // (already set in the HTML with target+rel attributes)
+
+    /* ====== Analytics placeholder (no real analytics in demo) ====== */
+    // window.analytics = window.analytics || function(){ (window.analytics.q = window.analytics.q || []).push(arguments) };
+
+  </script>
+</body>
+</html>
